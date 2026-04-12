@@ -15,6 +15,8 @@ string[] reversalIndicators = ["N", "N", "N", "N", "N", "N", "N", "N", "N", "Y"]
 string[] narratives = ["payment", "transfer", "refund", "fee", "tax", "salary", "rent", "bill", "subscription", "purchase"];
 char[] alphaNumeric = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".ToCharArray();
 
+var midsHandler = new MIDHandler();
+
 // MCC Ranges
 (int Min, int Max)[] mccRanges =
 [
@@ -71,7 +73,7 @@ using (var writer = new StreamWriter(fileStream, new UTF8Encoding(false))) // UT
         var mcc = rnd.Next(range.Min, range.Max + 1).ToString("D4");
 
         // 5. MID (Random String)
-        for (int k = 0; k < 15; k++) midSpan[k] = alphaNumeric[rnd.Next(alphaNumeric.Length)];
+        var mid = midsHandler.GetRandomMID();
 
         // Writing line
         writer.Write(transactionId);
