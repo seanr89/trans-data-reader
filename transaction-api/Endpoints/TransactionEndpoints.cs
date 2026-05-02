@@ -20,5 +20,18 @@ public static class TransactionEndpoints
             var transaction = await db.Transactions.FindAsync(id);
             return transaction is not null ? Results.Ok(transaction) : Results.NotFound();
         });
+
+        group.MapPost("/batch", async (List<Transaction> transactions, TransactionDbContext db) =>
+        {
+            await db.Transactions.AddRangeAsync(transactions);
+            await db.SaveChangesAsync();
+            return Results.Ok(new { count = transactions.Count });
+        });
+
+        group.MapGet("/count", async (TransactionDbContext db) =>
+        {
+            var count = await db.Transactions.CountAsync();
+            return Results.Ok(new { count });
+        });
     }
 }
