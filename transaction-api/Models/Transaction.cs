@@ -8,7 +8,7 @@ public class Transaction
     [Key]
     public Guid TransactionId { get; set; }
     public Guid AccountId { get; set; }
-    public DateTime TransactionDate { get; set; }
+    public string TransactionDate { get; set; } = string.Empty;
     public string TransactionType { get; set; } = string.Empty;
     public string TransactionCurrency { get; set; } = string.Empty;
     public decimal TransactionAmount { get; set; }

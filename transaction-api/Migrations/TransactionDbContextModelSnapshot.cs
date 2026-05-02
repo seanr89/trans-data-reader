@@ -58,8 +58,9 @@ namespace transaction_api.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("TransactionDate")
-                        .HasColumnType("timestamp with time zone");
+                    b.Property<string>("TransactionDate")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("TransactionNarrative")
                         .IsRequired()
