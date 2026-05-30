@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Text;
 
 // Configuration
@@ -48,9 +48,6 @@ using (var writer = new StreamWriter(fileStream, new UTF8Encoding(false))) // UT
     var startDate = new DateTime(2025, 1, 1);
     var rangeDays = (DateTime.Today - startDate).Days;
 
-    // Allocate buffer for MID once
-    Span<char> midSpan = stackalloc char[15];
-
     for (int i = 0; i < RecordCount; i++)
     {
         // 1. TransactionId
@@ -92,7 +89,7 @@ using (var writer = new StreamWriter(fileStream, new UTF8Encoding(false))) // UT
         writer.Write('|');
         writer.Write(reversal);
         writer.Write('|');
-        writer.Write(midSpan);
+        writer.Write(mid);
         writer.Write('|');
         writer.Write(card);
         writer.Write('|');
